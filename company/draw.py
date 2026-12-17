@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from company.services import SERVICES, Service
+from company.services import BY_NAME, SERVICES, Service
 
 SALT = "bda-cestia-2026"
 ASSIGNMENT = Path("assignment.json")
@@ -28,9 +28,10 @@ def draw(login: str) -> Service:
     return SERVICES[int.from_bytes(digest[:8], "big") % len(SERVICES)]
 
 
-def second_draw(login: str) -> Service:
+def second_draw(login: str, first: Service | None = None) -> Service:
     """A second service, different from the first one, with alerts in its free plan."""
-    rest = [s for s in SERVICES if s.free_alerts and s != draw(login)]
+    first = first or draw(login)
+    rest = [s for s in SERVICES if s.free_alerts and s != first]
     digest = hashlib.sha256(f"{SALT}:second:{login.strip().lower()}".encode()).digest()
     return rest[int.from_bytes(digest[:8], "big") % len(rest)]
 
@@ -75,7 +76,7 @@ def main() -> None:
         if not ASSIGNMENT.exists():
             sys.exit("First, run make draw.")
         assignment = json.loads(ASSIGNMENT.read_text())
-        service = second_draw(assignment["login"])
+        service = second_draw(assignment["login"], BY_NAME.get(assignment["service"]))
         assignment["second_service"] = service.name
         ASSIGNMENT.write_text(json.dumps(assignment, indent=2) + "\n")
         show(assignment["login"], service)

@@ -19,6 +19,8 @@ La tienda no tiene **ninguna observabilidad**: ni eventos, ni métricas, y los e
 1. **Use this template → Create a new repository** (privado), o haz un fork.
 2. En tu copia, **Code → Codespaces → Create codespace**. Espera 1-2 min.
 3. En la terminal, ejecuta `make draw`. El sorteo te asigna **un servicio de observabilidad**. Depende de tu usuario de GitHub: si lo repites, sale el mismo. Tus compañeros tendrán otros, y al final los compararéis. Fuera de Codespaces: `make draw USER=tu-login`. En pareja, usad el login de uno.
+
+   **¿Quieres otro servicio?** Puedes cambiarlo: escribe el nombre de otro servicio de la tabla en `assignment.json` (`"service"`) y en `SERVICE` (`shop/observability.py`). No vuelvas a ejecutar `make draw`, porque escribe otra vez el del sorteo.
 4. Crea una cuenta en el **plan gratuito** del servicio (no hace falta tarjeta). Si te deja elegir región, elige **EU**.
 
 | Servicio | Tipo | Desde Python | Alertas gratis |

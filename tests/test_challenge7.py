@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from company.draw import second_draw
+from company.services import BY_NAME
 from shop import observability, store
 from tests.conftest import FakeProvider, Recorder, evidence
 
@@ -36,7 +36,10 @@ def adapters(assignment):
 
 
 def test_draw(assignment):
-    assert assignment["second_service"] == second_draw(assignment["login"]).name, "run make draw-second again"
+    second = assignment["second_service"]
+    assert second in BY_NAME, f"second_service in assignment.json must be one of: {', '.join(BY_NAME)}"
+    assert second != assignment["service"], "the second service must be different from the first: run make draw-second again"
+    assert BY_NAME[second].free_alerts, f"{second} does not have free alerts: choose another second service"
 
 
 def test_the_abstraction(adapters):
