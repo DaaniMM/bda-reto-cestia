@@ -26,6 +26,8 @@ The shop has **no observability**: no events, no metrics, and the errors are los
 
    On your computer (not in Codespaces), run `make draw USER=your-github-login`. In pairs, use the login of one person.
 
+   **Do you want a different service?** You can change it: write the name of another service of the table in `assignment.json` (`"service"`) and in `SERVICE` (`shop/observability.py`). Do not run `make draw` again: it writes the service of the draw.
+
 4. Open the web page of your service and make an account with the **free plan**. You do not need a credit card. If the service lets you choose the region of the data, choose **EU**.
 
 **The services of the draw**
